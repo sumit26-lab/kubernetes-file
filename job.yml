@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nginx-ns
+
+---
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: demo-job
+  namespace: nginx-ns
+
+spec:
+  completions: 1
+  parallelism: 1
+  template:
+    metadata:
+      name: demo-job-task
+      labels:
+        app: batch-job-task
+
+    spec:
+     containers:
+      - name: batch-container
+        image: busybox:latest
+        command: ["sh","-c","echo hello dosto mere jaan mere shadi me jarro ana hai app ko ! && sleep 10"]
+     restartPolicy: Never      
